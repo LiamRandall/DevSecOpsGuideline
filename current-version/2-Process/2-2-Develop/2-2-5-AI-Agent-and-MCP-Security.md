@@ -37,6 +37,7 @@ Permission prompts are not a security boundary against a manipulated agent; isol
 
 - Use the agent's **OS-level sandbox** where it exists (several products now offer filesystem and network restrictions), and understand its scope — some sandboxes cover only shell commands, not file tools or MCP servers.
 - Prefer a **dev container, disposable VM, or cloud environment** with no production credentials and no mounts of the home directory (see [Developer Workstation and Dev Container Security](2-2-4-Developer-Workstation-and-Dev-Container-Security.md)).
+- For individual tools and MCP servers that can be compiled to WebAssembly, a **WebAssembly runtime** is another boundary: the code has [no raw access to system calls](https://docs.wasmtime.dev/security.html#webassembly-core) and reaches only the interfaces the host links in, so grant only the directories and hosts it needs. It does not suit tools that need a shell or native binaries.
 - **Restrict network egress** to an allowlist of required domains; this is the main control against data exfiltration after a successful injection. Hosted agents such as GitHub's Copilot cloud agent ship with a configurable firewall, with documented limits.
 - Avoid "skip permissions" or full-access modes outside an isolated, throwaway environment.
 
